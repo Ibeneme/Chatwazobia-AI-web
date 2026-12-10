@@ -35,7 +35,7 @@ export function LivePairTicker() {
           exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
           transition={{ duration: 0.35, ease: EASE }}
         >
-          <span className={cn(TYPE.mono, 'text-muted')}>
+          <span className={cn('text-muted')}>
             {current.from} → {current.to}
           </span>
           <span aria-hidden className="text-line-strong">
