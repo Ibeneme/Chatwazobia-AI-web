@@ -15,7 +15,7 @@ export function MatchPreview() {
         <span className="inline-flex items-center gap-1.5 text-muted">
           <LiveDot /> Level {game.level}
         </span>
-        <span className="font-mono tabular-nums">
+        <span className="tabular-nums">
           <AnimatedNumber value={game.score} /> <span className="text-muted">· {game.moves} moves</span>
         </span>
       </div>

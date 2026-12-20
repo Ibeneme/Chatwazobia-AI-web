@@ -115,14 +115,14 @@ export const TOUR: Stop[] = [
 ];
 
 const NAV_CHIP =
-  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium no-underline transition-[border-color,background-color,color,translate] duration-300 ease-spring hover:-translate-y-0.5';
-const NAV_IDLE = 'border-line bg-panel text-white hover:border-line-strong hover:bg-panel-2';
+  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium no-underline transition-[border-color,background-color,color] duration-300';
+const NAV_IDLE = 'border-transparent text-muted hover:text-white';
 const NAV_ON = 'border-white bg-white text-black';
 
 /** A row of chips that jump to each demo. Scrolls sideways on small screens. */
 export function TourNav({ active }: { active?: string }) {
   return (
-    <nav aria-label="App tour" className="sticky top-[74px] z-30 border-y border-line bg-bg/85 backdrop-blur-md sm:top-[78px]">
+    <nav aria-label="App tour" className="sticky top-[74px] z-30 border-y border-line bg-bg/80 backdrop-blur-xl transition-[top] duration-500 ease-out-expo sm:top-[78px] [html[data-tour]_&]:top-0">
       <div className="mx-auto flex w-[min(1160px,calc(100%_-_24px))] gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TOUR.map((stop) => {
           const Icon = stop.icon;
@@ -163,12 +163,10 @@ function TourStep({ stop, index, onActive, active }: { stop: Stop; index: number
           <WipeText text={stop.title} />
         </h2>
         <p className={TYPE.lead}>{stop.lead}</p>
-        <ul className="mt-6 flex flex-col gap-2.5">
+        <ul className="mt-7 flex flex-col border-t border-line">
           {stop.points.map((point) => (
-            <li key={point} className="flex items-start gap-2.5 text-[15px] text-ink">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-signal text-black">
-                <Check size={12} strokeWidth={3} />
-              </span>
+            <li key={point} className="flex items-start gap-3 border-b border-line py-3 text-[15px] text-ink">
+              <Check size={16} strokeWidth={2.4} className="mt-0.5 shrink-0 text-signal" />
               {point}
             </li>
           ))}
@@ -187,9 +185,20 @@ export function FeatureTour() {
   const [active, setActive] = useState(0);
   const onActive = useCallback((index: number) => setActive(index), []);
   const current = TOUR[active]!;
+  const wrapRef = useRef<HTMLDivElement>(null);
+  // While the tour covers the top of the screen, the site header slides away and the tour bar takes its place.
+  const covering = useInView(wrapRef, { margin: '0px 0px -98% 0px' });
+  useEffect(() => {
+    const root = document.documentElement;
+    if (covering) root.dataset.tour = 'on';
+    else delete root.dataset.tour;
+    return () => {
+      delete root.dataset.tour;
+    };
+  }, [covering]);
 
   return (
-    <>
+    <div ref={wrapRef}>
       <TourNav active={TOUR[active]?.id} />
       <Section spacing="flush">
         <Container className="grid grid-cols-1 gap-x-[clamp(32px,6vw,80px)] lg:grid-cols-[1fr_1fr]">
@@ -200,7 +209,7 @@ export function FeatureTour() {
           </div>
           <div className="relative hidden lg:block">
             <div className="sticky top-[140px] flex h-[calc(100vh-170px)] items-center justify-center">
-              <div aria-hidden className="pointer-events-none absolute inset-[8%] animate-breathe rounded-full bg-[radial-gradient(circle,#14d16330,transparent_62%)]" />
+              <div aria-hidden className="pointer-events-none absolute inset-[10%] rounded-full bg-[radial-gradient(circle,#14d1631c,transparent_62%)]" />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -227,6 +236,6 @@ export function FeatureTour() {
           </div>
         </Container>
       </Section>
-    </>
+    </div>
   );
 }

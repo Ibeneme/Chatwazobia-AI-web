@@ -96,7 +96,7 @@ export function FeatureTabs({ limit }: { limit?: number }) {
                 </motion.span>
               )}
               <span className="relative z-1 grid grid-cols-[26px_34px_1fr] items-center gap-3 sm:grid-cols-[32px_34px_1fr_auto]">
-                <span className="font-mono text-xs text-muted transition-colors duration-300 group-aria-selected/row:text-white">
+                <span className="text-xs text-muted transition-colors duration-300 group-aria-selected/row:text-white">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span className="inline-flex size-[34px] items-center justify-center rounded-[10px] border border-line bg-bg transition-[background-color,color,border-color,scale,rotate] duration-500 ease-spring group-hover/row:scale-106 group-aria-selected/row:scale-106 group-aria-selected/row:-rotate-4 group-aria-selected/row:border-white group-aria-selected/row:bg-white group-aria-selected/row:text-bg">
@@ -105,7 +105,7 @@ export function FeatureTabs({ limit }: { limit?: number }) {
                 <span className="text-lg font-medium tracking-[-0.015em] transition-[translate] duration-300 ease-out-expo group-aria-selected/row:translate-x-1">
                   {item.title}
                 </span>
-                <span className="hidden font-mono text-[11px] tracking-[0.05em] text-muted sm:inline">{item.tag}</span>
+                <span className="hidden text-[11px] tracking-[0.05em] text-muted sm:inline">{item.tag}</span>
               </span>
             </button>
           );

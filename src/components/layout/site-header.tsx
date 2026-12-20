@@ -65,7 +65,7 @@ export function SiteHeader() {
   return (
     <>
       <motion.header
-        className="pointer-events-none fixed inset-x-0 top-0 z-40 pt-3 will-change-transform"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 pt-3 transition-[translate,opacity] duration-500 ease-out-expo will-change-transform [html[data-tour]_&]:-translate-y-[130%] [html[data-tour]_&]:opacity-0 [html[data-tour]_&_*]:pointer-events-none"
         initial={{ y: '-100%', opacity: 0 }}
         animate={{ y: '0%', opacity: 1 }}
         transition={{ duration: 0.45, ease: EASE }}

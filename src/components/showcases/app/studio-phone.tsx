@@ -68,7 +68,7 @@ export function StudioPhone() {
         </div>
 
         <div className="mx-4 mt-3 rounded-2xl bg-[#141414] p-3">
-          <span className="mb-1 block font-mono text-[9.5px] tracking-wider text-[#8C8C8C]">DESCRIBE IT</span>
+          <span className="mb-1 block text-[9.5px] tracking-wider text-[#8C8C8C]">DESCRIBE IT</span>
           <span className="block min-h-[38px] text-[13px] font-medium">
             {text}
             {phase === 'typing' ? <span className="ml-px inline-block h-3.5 w-px animate-caret bg-white align-middle" /> : null}

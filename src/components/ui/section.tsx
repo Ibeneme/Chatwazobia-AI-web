@@ -4,8 +4,8 @@ import { cn } from '@/lib/cn';
 
 const TONES = {
   plain: '',
-  subtle: 'border-y border-line bg-[#0f0f0f]',
-  dark: 'border-y border-line bg-[radial-gradient(ellipse_60%_80%_at_15%_50%,#ffffff08,transparent_70%),var(--color-panel)]',
+  subtle: 'border-y border-line bg-[#070707]',
+  dark: 'border-y border-line bg-[#070707]',
 } as const;
 
 const SPACING = {

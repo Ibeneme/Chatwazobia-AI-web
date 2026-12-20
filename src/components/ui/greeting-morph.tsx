@@ -58,7 +58,7 @@ export function GreetingMorph({ className, interval = 2600 }: { className?: stri
   return (
     <span className={cn('inline-flex items-baseline gap-2', className)} aria-live="off">
       <span className="font-semibold text-white tabular-nums">{text}</span>
-      <span className="font-mono text-[11px] tracking-[0.08em] text-signal uppercase">{current.language}</span>
+      <span className="text-[11px] tracking-[0.08em] text-signal uppercase">{current.language}</span>
     </span>
   );
 }

@@ -74,7 +74,7 @@ function AyoPit({ count, picked, landing, captured }: { count: number; picked: b
           );
         })}
       </AnimatePresence>
-      <span className="absolute -right-1 -bottom-1 grid size-[18px] place-items-center rounded-full bg-[#1a120b] font-mono text-[9px] text-amber-100 ring-1 ring-white/15">
+      <span className="absolute -right-1 -bottom-1 grid size-[18px] place-items-center rounded-full bg-[#1a120b] text-[9px] text-amber-100 ring-1 ring-white/15">
         {count}
       </span>
     </div>
@@ -183,7 +183,7 @@ export function AyoPreview() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={inHand > 0 ? 'sow' : turn}
-            className="font-mono text-[11px] text-muted"
+            className="text-[11px] text-muted"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}

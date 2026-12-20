@@ -54,7 +54,7 @@ export function LanguagePhone() {
             </span>
           ))}
         </div>
-        {favourite ? <span className="px-4 pb-1 font-mono text-[9.5px] tracking-wider text-[#8C8C8C]">FAVOURITES</span> : null}
+        {favourite ? <span className="px-4 pb-1 text-[9.5px] tracking-wider text-[#8C8C8C]">FAVOURITES</span> : null}
 
         <div className="flex flex-col px-4">
           <AnimatePresence initial={false} mode="popLayout">
@@ -91,7 +91,7 @@ export function LanguagePhone() {
               <motion.div className="absolute inset-x-0 bottom-0 z-40 h-[66%] rounded-t-[28px] border-t border-white/12 bg-[#141414] px-4 pt-2.5" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
                 <span className="mx-auto mb-3 block h-1 w-10 rounded-full bg-white/30" />
                 <span className="block text-[20px] font-bold">Igbo</span>
-                <span className="mb-2 block font-mono text-[9.5px] tracking-wider text-[#8C8C8C]">SPOKEN IN</span>
+                <span className="mb-2 block text-[9.5px] tracking-wider text-[#8C8C8C]">SPOKEN IN</span>
                 <div className="mb-1.5 flex flex-wrap gap-1">
                   {['Anambra', 'Enugu', 'Imo', 'Abia', 'Ebonyi', 'Delta'].map((state, index) => (
                     <motion.span key={state} className="rounded-full bg-[#2B2B2B] px-2 py-0.5 text-[10.5px]" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 + index * 0.05 }}>
@@ -100,7 +100,7 @@ export function LanguagePhone() {
                   ))}
                 </div>
                 <span className="mb-3 block text-[11px] text-[#BDBDBD]">About 45 million speakers</span>
-                <span className="mb-1.5 block font-mono text-[9.5px] tracking-wider text-[#8C8C8C]">WELL-KNOWN PEOPLE</span>
+                <span className="mb-1.5 block text-[9.5px] tracking-wider text-[#8C8C8C]">WELL-KNOWN PEOPLE</span>
                 {PEOPLE.map((person, index) => (
                   <motion.span key={person} className="flex items-center gap-2 py-1 text-[12px]" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + index * 0.08 }}>
                     <span className="grid size-5 place-items-center rounded-full bg-white text-[10px] font-bold text-black">{index + 1}</span>

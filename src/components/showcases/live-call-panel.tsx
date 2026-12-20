@@ -75,7 +75,7 @@ export function LiveCallShowcase() {
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel-2 px-3 py-[5px] font-mono text-[11px]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel-2 px-3 py-[5px] text-[11px]">
           <LiveDot />
           <span className="tabular-nums">{formatClock(seconds)}</span> · HD VOICE
         </span>
@@ -142,7 +142,7 @@ export function LiveCallShowcase() {
       </div>
 
       <div className="relative min-h-32 overflow-hidden rounded-[18px] border border-line bg-panel px-[18px] pt-4 pb-5">
-        <div className="mb-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-muted uppercase">
+        <div className="mb-2.5 inline-flex items-center gap-1.5 text-[11px] text-muted uppercase">
           <Captions size={14} aria-hidden />
           <span>Live Translated Caption</span>
         </div>

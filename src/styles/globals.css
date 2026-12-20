@@ -51,7 +51,7 @@
    ========================================================================== */
 @theme {
   --font-sans: 'Lufga', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'Lufga', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --color-bg: #000000;
   --color-panel: #141414;
@@ -299,7 +299,8 @@
   }
 
   body {
-    @apply overflow-x-hidden bg-bg leading-[1.55] text-white antialiased;
+    @apply overflow-x-hidden bg-bg leading-[1.6] text-white antialiased;
+    font-feature-settings: 'ss01', 'cv11';
     text-rendering: optimizeLegibility;
   }
 
@@ -307,7 +308,7 @@
   h2,
   h3,
   h4 {
-    @apply leading-[1.06] font-semibold tracking-[-0.03em] text-balance;
+    @apply leading-[1.04] font-semibold tracking-[-0.04em] text-balance;
   }
 
   p {

@@ -4,11 +4,11 @@
  */
 
 export const TYPE = {
-  h1: 'mb-4 text-[clamp(40px,6vw,72px)]',
-  h2: 'mb-4 text-[clamp(30px,4vw,48px)]',
-  lead: 'max-w-[580px] text-[clamp(17px,2vw,20px)] leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-white',
+  h1: 'mb-5 text-[clamp(42px,6vw,76px)]',
+  h2: 'mb-4 text-[clamp(32px,4.2vw,52px)]',
+  lead: 'max-w-[560px] text-[clamp(16px,1.6vw,19px)] leading-[1.65] text-muted [&_strong]:font-medium [&_strong]:text-white',
   muted: 'leading-relaxed text-muted',
-  mono: 'font-mono text-xs tracking-[0.03em]',
+  mono: ' text-xs tracking-[0.03em]',
 } as const;
 
 export const LAYOUT = {

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Gamepad2, Languages, MonitorUp, Phone, Radar, ShieldAlert, Sparkles, type LucideIcon } from 'lucide-react';
 
-import { LivePairTicker } from '@/components/blocks/live-pair-ticker';
 import { StoreButtons } from '@/components/blocks/store-buttons';
 import { Waitlist } from '@/components/blocks/waitlist';
 import { HomePhone } from '@/components/showcases/app/home-phone';
@@ -33,6 +32,13 @@ const FLOATERS: Floater[] = [
   { icon: Sparkles, title: 'Studio', text: 'Pictures from a sentence', href: '#studio', side: 'right', top: '70%' },
 ];
 
+const STATS = [
+  { value: '300+', label: 'Languages and dialects' },
+  { value: '6', label: 'Faces in a group call grid' },
+  { value: '5', label: 'Emergency contacts, one tap' },
+  { value: '8', label: 'Free games' },
+];
+
 function FloatCard({ item, index }: { item: Floater; index: number }) {
   const Icon = item.icon;
   const left = item.side === 'left';
@@ -40,25 +46,25 @@ function FloatCard({ item, index }: { item: Floater; index: number }) {
     <motion.a
       href={item.href}
       className={cn(
-        'group/float absolute z-10 hidden w-[230px] items-center gap-3 text-left rounded-[20px] border border-line bg-[#141414e6] p-3 no-underline backdrop-blur-md transition-colors hover:border-signal/60 lg:flex',
+        'group/float absolute z-10 hidden w-[220px] items-center gap-3 rounded-2xl border border-line bg-[#0d0d0de6] p-2.5 text-left no-underline backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-line-strong lg:flex',
         left ? 'right-[calc(50%+190px)]' : 'left-[calc(50%+190px)]',
       )}
       style={{ top: item.top }}
       initial={{ opacity: 0, x: left ? 40 : -40, scale: 0.9 }}
-      animate={{ opacity: 1, x: 0, scale: 1, y: [0, index % 2 ? 8 : -8, 0] }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{
         opacity: { delay: 0.9 + index * 0.1, duration: 0.5 },
         x: { delay: 0.9 + index * 0.1, duration: 0.7, ease: EASE },
         scale: { delay: 0.9 + index * 0.1, duration: 0.7, ease: EASE },
-        y: { duration: 5 + index * 0.4, repeat: Infinity, ease: 'easeInOut' },
       }}
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-signal text-black transition-transform duration-300 group-hover/float:scale-110">
-        <Icon size={18} />
+      <span className="relative grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-white/[0.04] text-white">
+        <Icon size={16} />
+        <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full border-2 border-[#0d0d0d] bg-signal" />
       </span>
       <span className="leading-tight">
-        <span className="block text-[14px] font-semibold text-white">{item.title}</span>
-        <span className="block text-[12.5px] text-muted">{item.text}</span>
+        <span className="block text-[13.5px] font-medium text-white">{item.title}</span>
+        <span className="block text-[12px] text-muted">{item.text}</span>
       </span>
     </motion.a>
   );
@@ -67,8 +73,8 @@ function FloatCard({ item, index }: { item: Floater; index: number }) {
 function HeroBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-1">
-      <span className="absolute top-[38%] left-1/2 size-[900px] -translate-x-1/2 animate-breathe rounded-full bg-[radial-gradient(circle,#14d16326,transparent_60%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_30%,#000_20%,transparent_75%)] [background-size:56px_56px]" />
+      <span className="absolute top-[52%] left-1/2 size-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#14d1631a,transparent_62%)]" />
+      <span className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent" />
     </div>
   );
 }
@@ -80,19 +86,22 @@ export function Hero() {
       <HeroBackdrop />
 
       <div className={cn(CONTAINER.wide, 'flex flex-col items-center text-center')}>
-        <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0}>
-          <LivePairTicker />
-        </motion.div>
-
-        <motion.p className="mb-3 text-[clamp(18px,2vw,22px)]" variants={fadeUp} initial="hidden" animate="visible" custom={0.05}>
+        <motion.p
+          className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] py-1.5 pr-4 pl-1.5 text-[14px]"
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0}
+        >
+          <span className="rounded-full bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-black">New</span>
           <GreetingMorph />
         </motion.p>
 
-        <h1 aria-label="Talk to anyone. In any language." className="mb-[22px] text-[clamp(46px,7vw,96px)] leading-[0.95] tracking-[-0.045em]">
+        <h1 aria-label="Talk to anyone. In any language." className="mb-6 text-[clamp(44px,7vw,92px)] leading-[0.98] font-semibold tracking-[-0.05em]">
           <span className="block">
             <SplitWords text="Talk to anyone." delay={0.1} />
           </span>
-          <span className="block text-signal">
+          <span className="block text-[#8C8C8C]">
             <SplitWords text="In any language." delay={0.32} />
           </span>
         </h1>
@@ -128,6 +137,21 @@ export function Hero() {
             </a>
           </div>
         </motion.div>
+
+        <motion.dl
+          className="mt-16 grid w-full max-w-[920px] grid-cols-2 overflow-hidden rounded-2xl border border-line sm:grid-cols-4"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
+          {STATS.map((stat, index) => (
+            <div key={stat.label} className={cn('flex flex-col gap-1 bg-[#070707] px-5 py-5 text-left', index > 0 && 'border-line sm:border-l', index % 2 === 1 && 'border-l', index > 1 && 'border-t sm:border-t-0')}>
+              <dt className="order-2 text-[13px] text-muted">{stat.label}</dt>
+              <dd className="order-1 m-0 text-[28px] font-semibold tracking-[-0.03em] tabular-nums">{stat.value}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );

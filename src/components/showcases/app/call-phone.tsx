@@ -116,7 +116,7 @@ export function CallPhone() {
         <AnimatePresence>
           {(phase === 'connected' || phase === 'videoAsk') && (
             <motion.div className="relative mx-4 mt-8 rounded-2xl border border-white/12 bg-[#141414]/90 p-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <span className="mb-1.5 flex items-center gap-1.5 font-mono text-[9.5px] tracking-wider text-[#8C8C8C]">
+              <span className="mb-1.5 flex items-center gap-1.5 text-[9.5px] tracking-wider text-[#8C8C8C]">
                 <Captions size={12} /> YORUBA → ENGLISH
               </span>
               <AnimatePresence mode="wait">

@@ -40,7 +40,7 @@ function FooterLink({ link }: { link: NavLinkItem }) {
 function FooterCallout() {
   return (
     <motion.div
-      className="relative mb-12 flex flex-wrap items-end justify-between gap-8 overflow-hidden rounded-[32px] border border-line bg-[radial-gradient(ellipse_70%_90%_at_100%_100%,#14d16333,transparent_60%),var(--color-panel)] p-[clamp(24px,4vw,48px)]"
+      className="relative mb-12 flex flex-wrap items-end justify-between gap-8 overflow-hidden rounded-[32px] border border-line bg-[radial-gradient(ellipse_70%_90%_at_100%_100%,#14d1631f,transparent_60%),#0a0a0a] p-[clamp(24px,4vw,48px)]"
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
@@ -56,7 +56,7 @@ function FooterCallout() {
         </p>
         <p className="mt-0 mb-0 text-[clamp(32px,4.6vw,58px)] leading-[1.02] font-semibold tracking-[-0.035em]">
           Talk to anyone.
-          <span className="block text-signal">In any language.</span>
+          <span className="block text-[#8C8C8C]">In any language.</span>
         </p>
       </div>
       <div className="flex flex-col items-start gap-3.5 sm:items-end">
@@ -85,7 +85,7 @@ function Wordmark() {
       {SITE.shortName.split('').map((ch, i) => (
         <motion.span
           key={`${ch}-${i}`}
-          className="inline-block bg-linear-to-b from-signal/30 to-white/2 to-85% bg-clip-text pb-[0.04em] text-transparent"
+          className="inline-block bg-linear-to-b from-white/14 to-white/[0.01] to-85% bg-clip-text pb-[0.04em] text-transparent"
           initial={{ y: '100%', opacity: 0 }}
           whileInView={{ y: '0%', opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -118,7 +118,7 @@ export function SiteFooter() {
 
           {FOOTER_NAV.map((column) => (
             <nav key={column.title} aria-label={column.title} className="flex flex-col gap-2.5">
-              <h2 className="mb-2 font-mono text-xs font-medium tracking-[0.08em] text-white uppercase">{column.title}</h2>
+              <h2 className="mb-2 text-xs font-medium tracking-[0.08em] text-white uppercase">{column.title}</h2>
               {column.links.map((link) => (
                 <FooterLink key={link.label} link={link} />
               ))}

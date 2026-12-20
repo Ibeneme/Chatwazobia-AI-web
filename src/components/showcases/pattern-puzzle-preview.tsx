@@ -98,7 +98,7 @@ export function PuzzlePreview() {
           <LiveDot />
           {phase === 'shuffle' ? 'Shuffling…' : phase === 'solve' ? 'Solving' : 'Solved'}
         </span>
-        <span className="font-mono text-muted tabular-nums">Moves {moves}</span>
+        <span className="text-muted tabular-nums">Moves {moves}</span>
       </div>
       <div className="relative mx-auto aspect-square w-[86%] rounded-2xl bg-[#1a1410] p-1.5 ring-1 ring-white/10">
         <div className="grid size-full grid-cols-3 grid-rows-3 gap-1">

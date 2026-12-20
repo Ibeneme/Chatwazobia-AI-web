@@ -174,7 +174,7 @@ export function DanfoPreview() {
         <span className="inline-flex items-center gap-1.5 text-muted">
           <LiveDot /> Ikorodu → CMS
         </span>
-        <span className="font-mono tabular-nums">
+        <span className="tabular-nums">
           ₦<AnimatedNumber value={naira} /> <span className="text-muted">· {(metres / 1000).toFixed(1)} km</span>
         </span>
       </div>
@@ -233,7 +233,7 @@ export function DanfoPreview() {
             {pop && (
               <motion.span
                 key={pop.id}
-                className="pointer-events-none absolute bottom-[30%] z-3 -translate-x-1/2 rounded-full bg-yellow-300 px-2 py-0.5 font-mono text-[11px] font-bold text-yellow-950"
+                className="pointer-events-none absolute bottom-[30%] z-3 -translate-x-1/2 rounded-full bg-yellow-300 px-2 py-0.5 text-[11px] font-bold text-yellow-950"
                 style={{ left: laneCentre(pop.lane) }}
                 initial={{ opacity: 0, y: 8, scale: 0.8 }}
                 animate={{ opacity: [0, 1, 1, 0], y: [8, -6, -16, -26], scale: [0.8, 1.1, 1, 1] }}
@@ -265,7 +265,7 @@ export function DanfoPreview() {
                 exit={{ opacity: 0, y: -6, scale: 0.9 }}
                 transition={SPRING}
               >
-                <span className="mr-1 font-mono text-[9px] tracking-wider text-neutral-500 uppercase">Conductor</span>
+                <span className="mr-1 text-[9px] tracking-wider text-neutral-500 uppercase">Conductor</span>
                 {call.text}
               </motion.div>
             )}
@@ -287,7 +287,7 @@ export function DanfoPreview() {
                 transition={SPRING}
               >
                 <strong className="block text-base font-semibold">Trip complete</strong>
-                <span className="font-mono text-xs text-yellow-300">₦{naira.toLocaleString('en-US')} collected</span>
+                <span className="text-xs text-yellow-300">₦{naira.toLocaleString('en-US')} collected</span>
               </motion.div>
             </motion.div>
           )}

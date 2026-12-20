@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <Container size="narrow" className="flex min-h-[60vh] flex-col items-center justify-center gap-2 py-20 text-center">
-      <p className="m-0 font-mono text-sm tracking-[0.08em] text-muted">404</p>
+      <p className="m-0 text-sm tracking-[0.08em] text-muted">404</p>
       <h1 className={TYPE.h1}>Page not found</h1>
       <p className={TYPE.lead}>That link doesn’t go anywhere.</p>
       <Link to="/" className={buttonVariants({ className: 'mt-4' })}>

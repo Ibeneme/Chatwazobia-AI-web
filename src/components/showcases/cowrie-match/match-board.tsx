@@ -92,7 +92,7 @@ export function MatchBoard({ game }: { game: MatchGame }) {
         {pop && (
           <motion.span
             key={pop.id}
-            className="pointer-events-none absolute top-[42%] left-1/2 z-4 -translate-x-1/2 rounded-full bg-amber-50 px-3 py-[5px] font-mono text-xs font-bold whitespace-nowrap text-stone-900 shadow-[0_6px_20px_-6px_#000]"
+            className="pointer-events-none absolute top-[42%] left-1/2 z-4 -translate-x-1/2 rounded-full bg-amber-50 px-3 py-[5px] text-xs font-bold whitespace-nowrap text-stone-900 shadow-[0_6px_20px_-6px_#000]"
             initial={{ opacity: 0, y: 10, scale: 0.8 }}
             animate={{ opacity: [0, 1, 1, 0], y: [10, -6, -18, -30], scale: [0.8, 1.06, 1, 1] }}
             transition={{ duration: 1.2, ease: EASE }}

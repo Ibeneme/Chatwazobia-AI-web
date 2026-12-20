@@ -56,9 +56,9 @@ const CARD = 'relative h-[68px] w-[48px] shrink-0 rounded-lg shadow-[0_4px_10px_
 function CardFace({ card }: { card: Card }) {
   return (
     <div className={cn(CARD, 'border border-[#e7d8c4] bg-[#fff7ed] text-[#8b1d1d]')}>
-      <span className="absolute top-1 left-1.5 font-mono text-[10px] leading-none font-bold">{card.n}</span>
+      <span className="absolute top-1 left-1.5 text-[10px] leading-none font-bold">{card.n}</span>
       <ShapeGlyph shape={card.shape} className="absolute inset-0 m-auto size-[60%]" />
-      <span className="absolute right-1.5 bottom-1 rotate-180 font-mono text-[10px] leading-none font-bold">{card.n}</span>
+      <span className="absolute right-1.5 bottom-1 rotate-180 text-[10px] leading-none font-bold">{card.n}</span>
     </div>
   );
 }
@@ -194,7 +194,7 @@ export function WhotPreview() {
         <span className="inline-flex items-center gap-1.5 text-muted">
           <LiveDot /> {turn === 0 ? 'Your turn' : 'Ada’s turn'}
         </span>
-        <span className="font-mono text-muted">
+        <span className="text-muted">
           {need ? (
             <span className="inline-flex items-center gap-1 text-white">
               Need {need} <ShapeGlyph shape={need} className="size-3.5 text-[#f87171]" />
@@ -225,7 +225,7 @@ export function WhotPreview() {
               ))}
             </AnimatePresence>
           </div>
-          <span className="font-mono text-[10px] text-white/70">Ada · {hands[1].length}</span>
+          <span className="text-[10px] text-white/70">Ada · {hands[1].length}</span>
         </div>
 
         {/* table */}
@@ -258,7 +258,7 @@ export function WhotPreview() {
 
         {/* your hand */}
         <div className="flex flex-col items-center gap-1">
-          <span className="font-mono text-[10px] text-white/70">You · {hands[0].length}</span>
+          <span className="text-[10px] text-white/70">You · {hands[0].length}</span>
           <div className="flex justify-center">
             <AnimatePresence initial={false}>
               {hands[0].map((card, i) => {
@@ -295,7 +295,7 @@ export function WhotPreview() {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={SPRING}
             >
-              <span className="mr-1.5 font-mono text-[9px] tracking-wider text-neutral-500 uppercase">{NAMES[call.who]}</span>
+              <span className="mr-1.5 text-[9px] tracking-wider text-neutral-500 uppercase">{NAMES[call.who]}</span>
               {call.text}
             </motion.div>
           )}
@@ -316,7 +316,7 @@ export function WhotPreview() {
                 transition={SPRING}
               >
                 <strong className="block text-base font-semibold">Check up!</strong>
-                <span className="font-mono text-xs text-[#86efac]">{winner === 0 ? 'You win this round' : 'Ada wins this round'}</span>
+                <span className="text-xs text-[#86efac]">{winner === 0 ? 'You win this round' : 'Ada wins this round'}</span>
               </motion.div>
             </motion.div>
           )}

@@ -40,7 +40,7 @@ export function FaqList({ items }: { items: Faq[] }) {
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 className="group/faq grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-4 px-[22px] py-5 text-left text-white focus-visible:rounded-[14px] focus-visible:outline-offset-[-4px]"
               >
-                <span className={cn('font-mono text-xs transition-colors duration-300', isOpen ? 'text-signal' : 'text-muted')}>
+                <span className={cn(' text-xs transition-colors duration-300', isOpen ? 'text-signal' : 'text-muted')}>
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span className="leading-snug transition-[translate] duration-300 ease-out-expo group-hover/faq:translate-x-[3px]">

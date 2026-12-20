@@ -168,7 +168,7 @@ export function MoreGames() {
               <div className="p-5">
                 <div className="mb-1.5 flex items-center justify-between">
                   <h3 className="m-0 text-[19px]">{game.title}</h3>
-                  <span className="rounded-full bg-signal px-2.5 py-0.5 font-mono text-[11px] font-semibold text-black">FREE</span>
+                  <span className="rounded-full bg-signal px-2.5 py-0.5 text-[11px] font-semibold text-black">FREE</span>
                 </div>
                 <p className={TYPE.muted}>{game.text}</p>
               </div>

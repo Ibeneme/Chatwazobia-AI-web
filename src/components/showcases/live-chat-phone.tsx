@@ -202,7 +202,7 @@ export function LiveChatShowcase() {
                     <Play size={11} fill="currentColor" aria-hidden />
                   </span>
                   <Waveform bars={WAVE_BARS} live={inView} barClass="bg-neutral-500" />
-                  <span className="font-mono text-[11px]">0:04</span>
+                  <span className="text-[11px]">0:04</span>
                   <span className={cn(AA, 'border-black/14')}>Aa</span>
                 </div>
                 <motion.p
@@ -251,7 +251,7 @@ export function LiveChatShowcase() {
                     <Play size={11} fill="currentColor" aria-hidden />
                   </span>
                   <Waveform bars={WAVE_BARS.slice(0, 14)} live={inView} barClass="bg-neutral-400" />
-                  <span className="font-mono text-[11px]">0:07</span>
+                  <span className="text-[11px]">0:07</span>
                   <span className={cn(AA, 'border-white/22 text-white')}>Aa</span>
                 </div>
                 <span className={TIME}>

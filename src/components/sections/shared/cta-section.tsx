@@ -12,7 +12,7 @@ import { trackPointer } from '@/lib/pointer';
 import { GRID_BACKDROP, SPOTLIGHT, TYPE } from '@/lib/styles';
 
 const BORDER_LIGHT =
-  'before:pointer-events-none before:absolute before:inset-0 before:z-2 before:animate-border-spin before:rounded-[inherit] before:p-px before:bg-[conic-gradient(from_var(--cw-angle),transparent_0deg,transparent_250deg,#14d163cc_300deg,transparent_340deg)] before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]';
+  'before:pointer-events-none before:absolute before:inset-0 before:z-2 before:animate-border-spin before:rounded-[inherit] before:p-px before:bg-[conic-gradient(from_var(--cw-angle),transparent_0deg,transparent_250deg,#14d16399_300deg,transparent_340deg)] before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]';
 
 /** "Coming soon" card with store buttons and the waitlist, at the end of most pages. */
 export function CtaSection() {
@@ -24,7 +24,7 @@ export function CtaSection() {
           className={cn(
             SPOTLIGHT,
             BORDER_LIGHT,
-            'isolate rounded-[32px] border border-line bg-panel px-[clamp(20px,4vw,40px)] py-[clamp(48px,6vw,80px)] text-center',
+            'isolate rounded-[32px] border border-line bg-[#0a0a0a] px-[clamp(20px,4vw,40px)] py-[clamp(48px,6vw,80px)] text-center',
           )}
           initial={{ opacity: 0, y: 32, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}

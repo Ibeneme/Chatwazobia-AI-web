@@ -23,7 +23,7 @@ const PREVIEWS: Record<GameId, () => ReactNode> = {
   'market-match': () => <MatchPreview />,
 };
 
-const BADGE = 'absolute top-3.5 z-1 rounded-full border border-line bg-bg/90 px-2.5 py-1 font-mono text-white';
+const BADGE = 'absolute top-3.5 z-1 rounded-full border border-line bg-bg/90 px-2.5 py-1 text-white';
 
 /** One card per game, each running a live, self-playing demo. */
 export function GameCards() {
@@ -54,7 +54,7 @@ export function GameCards() {
               <div className="relative z-1 p-[22px]">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <h2 className="m-0 text-[22px]">{game.title}</h2>
-                  <span className="rounded-full bg-signal px-2.5 py-0.5 font-mono text-[11px] font-semibold text-black">FREE</span>
+                  <span className="rounded-full bg-signal px-2.5 py-0.5 text-[11px] font-semibold text-black">FREE</span>
                 </div>
                 <p className={cn(TYPE.muted, 'm-0')}>{game.text}</p>
               </div>

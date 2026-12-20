@@ -51,7 +51,7 @@ export function MobileMenu({ id, open }: { id: string; open: boolean }) {
                 >
                   {({ isActive }) => (
                     <>
-                      <span className="min-w-[22px] font-mono text-xs font-normal tracking-[0.03em] text-muted">
+                      <span className="min-w-[22px] text-xs font-normal tracking-[0.03em] text-muted">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       {label}
