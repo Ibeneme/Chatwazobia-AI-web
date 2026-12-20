@@ -11,7 +11,7 @@ export const SITE = {
   url: noTrailingSlash(env(import.meta.env.VITE_SITE_URL as string | undefined)) || 'https://www.chatwazobiaai.com',
   email: 'chatwazobia@gmail.com',
   locale: 'en_US',
-  themeColor: '#0A0A0A',
+  themeColor: '#000000',
   /** Default share card; every prerendered page also gets its own in /og/. */
   ogImage: '/og-image.png',
   /** ChatWazobia server, for the waitlist form. Empty hides the form. */

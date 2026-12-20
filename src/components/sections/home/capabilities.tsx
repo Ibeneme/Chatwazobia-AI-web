@@ -9,7 +9,7 @@ export function Capabilities() {
   return (
     <Section>
       <Container>
-        <SectionHead kicker="01 / Capabilities" title="Everything in one app." link={{ to: '/features', label: 'Explore all features' }} />
+        <SectionHead kicker="10 / And more" title="Everything in one app." link={{ to: '/features', label: 'Explore all features' }} />
         <Reveal delay={0.1}>
           <FeatureTabs limit={6} />
         </Reveal>

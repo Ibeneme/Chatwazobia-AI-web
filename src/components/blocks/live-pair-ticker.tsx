@@ -5,7 +5,6 @@ import { LiveDot } from '@/components/ui/live-dot';
 import { LIVE_PAIRS } from '@/data/languages';
 import { cn } from '@/lib/cn';
 import { EASE, SOFT_SPRING } from '@/lib/motion';
-import { TYPE } from '@/lib/styles';
 
 /** Pill that cycles through sample translations. */
 export function LivePairTicker() {

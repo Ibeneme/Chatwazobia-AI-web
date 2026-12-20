@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { Languages, Mic } from 'lucide-react';
+import { Languages, ShieldAlert } from 'lucide-react';
 
 import { LivePairTicker } from '@/components/blocks/live-pair-ticker';
 import { StoreButtons } from '@/components/blocks/store-buttons';
 import { Waitlist } from '@/components/blocks/waitlist';
-import { LiveChatShowcase } from '@/components/showcases/live-chat-phone';
+import { HomePhone } from '@/components/showcases/app/home-phone';
 import { CONTAINER } from '@/components/ui/container';
 import { CountUp } from '@/components/ui/count-up';
 import { SplitWords } from '@/components/ui/split-words';
@@ -25,7 +25,7 @@ function HeroBackdrop() {
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-1">
       <span className="absolute -top-[260px] -right-[120px] size-[640px] animate-drift-a rounded-full bg-[radial-gradient(circle,#ffffff17,transparent_65%)] will-change-transform" />
       <span className="absolute -bottom-[260px] -left-[160px] size-[520px] animate-drift-b rounded-full bg-[radial-gradient(circle,#ffffff0f,transparent_65%)] will-change-transform" />
-      <span className="absolute top-[30%] right-[30%] size-[360px] animate-drift-c rounded-full bg-[radial-gradient(circle,#4ade800d,transparent_65%)] will-change-transform" />
+      <span className="absolute top-[30%] right-[30%] size-[360px] animate-drift-c rounded-full bg-[radial-gradient(circle,#14d1631f,transparent_65%)] will-change-transform" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_70%_65%_at_65%_40%,#000_20%,transparent_75%)] [background-size:56px_56px]" />
     </div>
   );
@@ -41,10 +41,10 @@ function HeroStage() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-[4%] inset-y-[8%] animate-breathe rounded-full bg-[radial-gradient(circle,#ffffff1a,transparent_62%)]"
+        className="pointer-events-none absolute inset-x-[4%] inset-y-[8%] animate-breathe rounded-full bg-[radial-gradient(circle,#14d16333,transparent_62%)]"
       />
       <Tilt>
-        <LiveChatShowcase />
+        <HomePhone />
       </Tilt>
       <motion.div
         aria-hidden
@@ -71,8 +71,8 @@ function HeroStage() {
           y: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
         }}
       >
-        <Mic size={14} />
-        Voice note · transcribed
+        <ShieldAlert size={14} />
+        Emergency contacts · one tap
       </motion.div>
     </motion.div>
   );
@@ -103,7 +103,7 @@ export function Hero() {
           </h1>
 
           <motion.p className={TYPE.lead} variants={fadeUp} initial="hidden" animate="visible" custom={0.55}>
-            Chats, voice notes and calls, translated as you go. <strong>{LANGUAGES.length} languages</strong>, from Yoruba to Zulu.
+            Chats, calls, group calls and screen sharing, translated as you go. Plus emergency contacts, TapConnect, Studio, Uncle Sabi and games. <strong>300+ languages and dialects</strong>, from Yoruba to Zulu.
           </motion.p>
 
           <motion.div className="mt-[26px] flex flex-col gap-2" variants={fadeUp} initial="hidden" animate="visible" custom={0.68}>

@@ -27,7 +27,7 @@ export function CulturePlay() {
         </motion.div>
 
         <Reveal delay={0.1}>
-          <Kicker>03 / Culture &amp; Play</Kicker>
+          <Kicker>09 / Games</Kicker>
           <h2 className={TYPE.h2}>Games from home.</h2>
           <p className={TYPE.lead}>
             Play Ayo with a friend online, race a danfo through Lagos traffic, shout “Last card!” in Whot, match cowries and kola nuts, or

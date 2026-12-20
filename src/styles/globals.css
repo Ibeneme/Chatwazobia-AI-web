@@ -53,7 +53,7 @@
   --font-sans: 'Lufga', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  --color-bg: #0a0a0a;
+  --color-bg: #000000;
   --color-panel: #141414;
   --color-panel-2: #1c1c1c;
   --color-panel-3: #262626;
@@ -61,7 +61,7 @@
   --color-line-strong: #ffffff3d;
   --color-muted: #a3a3a3;
   --color-ink: #d4d4d4;
-  --color-signal: #4ade80;
+  --color-signal: #14d163;
   --color-rec: #f87171;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);

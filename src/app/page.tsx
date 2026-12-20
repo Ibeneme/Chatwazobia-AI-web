@@ -3,8 +3,8 @@ import { CulturePlay } from '@/components/sections/home/culture-play';
 import { FaqTeaser } from '@/components/sections/home/faq-teaser';
 import { Hero } from '@/components/sections/home/hero';
 import { LanguageBand } from '@/components/sections/home/language-band';
-import { LiveCalls } from '@/components/sections/home/live-calls';
 import { CtaSection } from '@/components/sections/shared/cta-section';
+import { FeatureTour } from '@/components/sections/tour/feature-tour';
 import { SITE } from '@/config/site';
 import { appLd, organizationLd, websiteLd } from '@/lib/seo/json-ld';
 import type { Metadata } from '@/lib/seo/metadata';
@@ -24,9 +24,11 @@ export default function HomePage() {
     <>
       <Hero />
       <LanguageBand />
+      <FeatureTour />
+      <div id="games" className="scroll-mt-[140px]">
+        <CulturePlay />
+      </div>
       <Capabilities />
-      <LiveCalls />
-      <CulturePlay />
       <FaqTeaser />
       <CtaSection />
     </>
