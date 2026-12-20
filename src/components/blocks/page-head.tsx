@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { CONTAINER } from '@/components/ui/container';
 import { KICKER } from '@/components/ui/kicker';
+import { WipeText } from '@/components/ui/motion-extras';
 import { cn } from '@/lib/cn';
 import { fadeUp, staggerContainer } from '@/lib/motion';
 import { TYPE } from '@/lib/styles';
@@ -31,9 +32,7 @@ export function PageHead({
         <motion.span variants={fadeUp} className={KICKER}>
           {kicker}
         </motion.span>
-        <motion.h1 variants={fadeUp} className={cn(TYPE.h1, 'mt-1')}>
-          {title}
-        </motion.h1>
+        <h1 className={cn(TYPE.h1, 'mt-1')}>{typeof title === 'string' ? <WipeText text={title} delay={0.1} /> : title}</h1>
         {lead && (
           <motion.p variants={fadeUp} className={TYPE.lead}>
             {lead}

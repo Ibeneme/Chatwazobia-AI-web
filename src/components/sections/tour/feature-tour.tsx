@@ -12,6 +12,7 @@ import { StudioPhone } from '@/components/showcases/app/studio-phone';
 import { TapConnectPhone } from '@/components/showcases/app/tapconnect-phone';
 import { Container } from '@/components/ui/container';
 import { Kicker } from '@/components/ui/kicker';
+import { ScrollTilt, WipeText } from '@/components/ui/motion-extras';
 import { Reveal } from '@/components/ui/reveal';
 import { Section } from '@/components/ui/section';
 import { cn } from '@/lib/cn';
@@ -153,13 +154,15 @@ function TourStop({ stop, index }: { stop: Stop; index: number }) {
           transition={{ duration: 0.9, ease: EASE }}
         >
           <div aria-hidden className="pointer-events-none absolute inset-x-[10%] inset-y-[12%] animate-breathe rounded-full bg-[radial-gradient(circle,#14d16326,transparent_62%)]" />
-          {stop.demo}
+          <ScrollTilt flip={flip}>{stop.demo}</ScrollTilt>
         </motion.div>
         <Reveal delay={0.1}>
           <Kicker>
             {String(index + 1).padStart(2, '0')} / {stop.kicker}
           </Kicker>
-          <h2 className={TYPE.h2}>{stop.title}</h2>
+          <h2 className={TYPE.h2}>
+            <WipeText text={stop.title} />
+          </h2>
           <p className={TYPE.lead}>{stop.lead}</p>
           <ul className="mt-6 flex flex-col gap-2.5">
             {stop.points.map((point) => (

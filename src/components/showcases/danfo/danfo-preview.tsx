@@ -11,7 +11,7 @@ import { EASE, SPRING } from '@/lib/motion';
 import { Car, DanfoBus, Keke, NairaCoin, Okada, Pothole } from './danfo-art';
 
 /*
- * Danfo Rush: a self-driving yellow danfo weaves through Lagos traffic, dodging okadas, kekes,
+ * Danfo Run: a self-driving yellow danfo weaves through Lagos traffic, dodging okadas, kekes,
  * cars and potholes and picking up naira, while the conductor calls out the stops.
  */
 

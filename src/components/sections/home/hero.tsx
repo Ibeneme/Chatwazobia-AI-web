@@ -7,6 +7,7 @@ import { Waitlist } from '@/components/blocks/waitlist';
 import { HomePhone } from '@/components/showcases/app/home-phone';
 import { CONTAINER } from '@/components/ui/container';
 import { CountUp } from '@/components/ui/count-up';
+import { GreetingMorph } from '@/components/ui/greeting-morph';
 import { SplitWords } from '@/components/ui/split-words';
 import { Tilt } from '@/components/ui/tilt';
 import { LANGUAGES } from '@/data/languages';
@@ -89,6 +90,10 @@ export function Hero() {
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0}>
             <LivePairTicker />
           </motion.div>
+
+          <motion.p className="mb-3 text-[clamp(18px,2vw,22px)]" variants={fadeUp} initial="hidden" animate="visible" custom={0.05}>
+            <GreetingMorph />
+          </motion.p>
 
           <h1
             aria-label="Talk to anyone. In any language."

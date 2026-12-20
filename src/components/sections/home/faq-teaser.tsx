@@ -9,7 +9,7 @@ export function FaqTeaser() {
   return (
     <Section tone="subtle">
       <Container size="narrow">
-        <SectionHead kicker="04 / FAQ" title="Questions" link={{ to: '/faq', label: 'All questions' }} />
+        <SectionHead kicker="11 / FAQ" title="Questions" link={{ to: '/faq', label: 'All questions' }} />
         <FaqList items={FAQS.slice(0, 4)} />
       </Container>
     </Section>

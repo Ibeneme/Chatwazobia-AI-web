@@ -15,7 +15,7 @@ export const GAMES: Game[] = [
   },
   {
     id: 'danfo-rush',
-    title: 'Danfo Rush',
+    title: 'Danfo Run',
     text: 'Drive a yellow danfo through Lagos traffic. Dodge okadas, kekes and potholes, collect naira, and listen out for the conductor calling the stops.',
   },
   {

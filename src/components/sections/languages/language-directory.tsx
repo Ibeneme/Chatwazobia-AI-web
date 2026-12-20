@@ -3,18 +3,21 @@ import { ArrowUpRight, Globe, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
-import { PageHead } from '@/components/blocks/page-head';
+import { LanguagePhone } from '@/components/showcases/app/language-phone';
 import { buttonVariants } from '@/components/ui/button';
+import { CONTAINER } from '@/components/ui/container';
+import { KICKER } from '@/components/ui/kicker';
+import { ScrollTilt, WipeText } from '@/components/ui/motion-extras';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
-import { LANGUAGES, slugOf } from '@/data/languages';
+import { LANGUAGES, REGIONS, slugOf } from '@/data/languages';
 import { cn } from '@/lib/cn';
-import { EASE, SOFT_SPRING, SPRING } from '@/lib/motion';
+import { EASE, fadeUp, SOFT_SPRING, SPRING, staggerContainer } from '@/lib/motion';
 import { trackPointer } from '@/lib/pointer';
 import { SPOTLIGHT, TYPE } from '@/lib/styles';
 
 const TILE =
-  'group/tile flex items-center justify-between rounded-[14px] border border-line bg-panel px-[18px] py-4 text-white no-underline transition-[border-color,background-color,translate,scale] duration-300 ease-spring *:relative *:z-1 hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-2 active:scale-98';
+  'group/tile flex items-center justify-between rounded-[18px] border border-line bg-panel px-[18px] py-4 text-white no-underline transition-[border-color,background-color,translate,scale] duration-300 ease-spring *:relative *:z-1 hover:-translate-y-0.5 hover:border-signal/60 hover:bg-panel-2 active:scale-98';
 
 function SearchBox({ query, onChange }: { query: string; onChange: (value: string) => void }) {
   return (
@@ -51,6 +54,7 @@ function SearchBox({ query, onChange }: { query: string; onChange: (value: strin
 /** Page head with search, and the filterable grid of every language. */
 export function LanguageDirectory() {
   const [query, setQuery] = useState('');
+  const [region, setRegion] = useState('all');
   const firstPaint = useRef(true);
 
   useEffect(() => {
@@ -62,28 +66,58 @@ export function LanguageDirectory() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return LANGUAGES;
-    return LANGUAGES.filter(
+    const codes = REGIONS.find((item) => item.id === region)?.codes ?? [];
+    const inRegion = codes.length
+      ? codes.map((code) => LANGUAGES.find((lang) => lang.code === code)).filter((lang): lang is (typeof LANGUAGES)[number] => Boolean(lang))
+      : LANGUAGES;
+    if (!q) return inRegion;
+    return inRegion.filter(
       (lang) => lang.name.toLowerCase().includes(q) || lang.nativeName.toLowerCase().includes(q) || lang.code.toLowerCase().includes(q),
     );
-  }, [query]);
+  }, [query, region]);
 
   return (
     <>
-      <PageHead
-        kicker={
-          <>
-            <Globe size={14} aria-hidden /> Directory
-          </>
-        }
-        title={<>{LANGUAGES.length} languages</>}
-        lead="Chat and call between any two of them."
-      >
-        <SearchBox query={query} onChange={setQuery} />
-        <p className={cn(TYPE.mono, 'mt-3 ml-1.5 text-muted')} aria-live="polite">
-          {query ? `${filtered.length} of ${LANGUAGES.length} match “${query.trim()}”` : `Showing all ${LANGUAGES.length}`}
-        </p>
-      </PageHead>
+      <section className={cn(CONTAINER.wide, 'relative grid grid-cols-1 items-center gap-10 pt-[clamp(56px,7vw,100px)] pb-6 lg:grid-cols-[1.15fr_0.85fr]')}>
+        <div aria-hidden className="pointer-events-none absolute -inset-x-[10%] -top-10 -z-1 h-[520px] bg-[radial-gradient(ellipse_40%_60%_at_80%_30%,#14d16322,transparent_70%)]" />
+        <motion.div variants={staggerContainer} initial="hidden" animate="visible">
+          <motion.span variants={fadeUp} className={KICKER}>
+            <Globe size={14} aria-hidden /> Translate to
+          </motion.span>
+          <h1 className={cn(TYPE.h1, 'mt-1')}>
+            <WipeText text="300+ languages and dialects." delay={0.1} />
+          </h1>
+          <motion.p variants={fadeUp} className={TYPE.lead}>
+            Chat and call between any two of them. Pick a region and its languages come first, just like the app. Here are the most used.
+          </motion.p>
+          <motion.div variants={fadeUp}>
+            <SearchBox query={query} onChange={setQuery} />
+            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by region">
+              {REGIONS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={region === item.id}
+                  onClick={() => setRegion(item.id)}
+                  className={cn(
+                    'relative cursor-pointer rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors duration-300',
+                    region === item.id ? 'border-white text-black' : 'border-line bg-panel text-white hover:border-line-strong',
+                  )}
+                >
+                  {region === item.id ? <motion.span layoutId="region-pill" className="absolute inset-0 -z-0 rounded-full bg-white" transition={SPRING} /> : null}
+                  <span className="relative">{item.label}</span>
+                </button>
+              ))}
+            </div>
+            <p className={cn(TYPE.mono, 'mt-3 ml-1.5 text-muted')} aria-live="polite">
+              {query ? `${filtered.length} match “${query.trim()}”` : `Showing ${filtered.length} languages`}
+            </p>
+          </motion.div>
+        </motion.div>
+        <ScrollTilt className="hidden lg:block">
+          <LanguagePhone />
+        </ScrollTilt>
+      </section>
 
       <Section spacing="tight">
         <Container>

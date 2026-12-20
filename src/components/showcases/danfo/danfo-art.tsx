@@ -1,4 +1,4 @@
-/* Top-down art for Danfo Rush. Front of every vehicle points up. */
+/* Top-down art for Danfo Run. Front of every vehicle points up. */
 
 export function DanfoBus() {
   return (

@@ -28,8 +28,8 @@ export function FaqList({ items }: { items: Faq[] }) {
             key={faq.q}
             variants={cardItem}
             className={cn(
-              'overflow-hidden rounded-2xl border transition-colors duration-300',
-              isOpen ? 'border-line-strong bg-panel-2' : 'border-line bg-panel hover:border-line-strong',
+              'overflow-hidden rounded-[22px] border transition-colors duration-300',
+              isOpen ? 'border-signal/50 bg-panel-2' : 'border-line bg-panel hover:border-line-strong',
             )}
           >
             <h3 className="m-0 text-[17px] font-medium tracking-normal">
@@ -40,7 +40,7 @@ export function FaqList({ items }: { items: Faq[] }) {
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 className="group/faq grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-4 px-[22px] py-5 text-left text-white focus-visible:rounded-[14px] focus-visible:outline-offset-[-4px]"
               >
-                <span className={cn('font-mono text-xs transition-colors duration-300', isOpen ? 'text-white' : 'text-muted')}>
+                <span className={cn('font-mono text-xs transition-colors duration-300', isOpen ? 'text-signal' : 'text-muted')}>
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span className="leading-snug transition-[translate] duration-300 ease-out-expo group-hover/faq:translate-x-[3px]">
@@ -49,7 +49,7 @@ export function FaqList({ items }: { items: Faq[] }) {
                 <motion.span
                   className={cn(
                     'inline-grid size-[30px] place-items-center rounded-full border transition-colors duration-300',
-                    isOpen ? 'border-white bg-white text-bg' : 'border-line text-muted',
+                    isOpen ? 'border-signal bg-signal text-black' : 'border-line text-muted',
                   )}
                   animate={{ rotate: isOpen ? 135 : 0 }}
                   transition={SPRING}

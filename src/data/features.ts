@@ -21,5 +21,5 @@ export const FEATURES: Feature[] = [
   { icon: CalendarClock, tag: 'PLAN', title: 'Scheduled calls', text: 'Book a call with any contact. Both get a reminder.' },
   { icon: Bot, tag: 'AI', title: 'Uncle & Aunty Sabi', text: 'Your AI helpers. Many topics, any language.' },
   { icon: ImageIcon, tag: 'CREATE', title: 'AI Studio', text: 'Make and edit pictures from a sentence.' },
-  { icon: Gamepad2, tag: 'PLAY', title: 'Games', text: 'Ayo online, Danfo Rush, Whot, Market Match and puzzles.' },
+  { icon: Gamepad2, tag: 'PLAY', title: 'Games', text: 'Ayo online, Danfo Run, Whot, Market Match and puzzles.' },
 ];

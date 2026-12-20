@@ -1,14 +1,13 @@
 import { LanguageDirectory } from '@/components/sections/languages/language-directory';
 import { CtaSection } from '@/components/sections/shared/cta-section';
-import { LANGUAGES } from '@/data/languages';
 import type { Metadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = {
   title: 'Languages',
-  description: `Translate chats and calls between ${LANGUAGES.length} languages, including Yoruba, Igbo, Hausa, Pidgin, Swahili and Zulu.`,
+  description: 'Translate chats and calls between 300+ languages and dialects, including Igbo, Hausa, Yoruba, Pidgin, Swahili and Zulu.',
   card: {
     eyebrow: 'Languages',
-    heading: `${LANGUAGES.length} languages. Any two of them.`,
+    heading: '300+ languages. Any two of them.',
     subheading: 'Yoruba · Igbo · Hausa · Pidgin · Swahili · Zulu · and more',
   },
 };

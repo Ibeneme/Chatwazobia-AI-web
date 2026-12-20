@@ -68,6 +68,16 @@ export const LANGUAGES: Language[] = [
   { code: 'la', name: 'Latin', nativeName: 'Latina' },
 ];
 
+/** Region chips on the Languages page, as in the app's Translate to list. Nigeria lists Igbo, Hausa and Yoruba first. */
+export const REGIONS: { id: string; label: string; codes: string[] }[] = [
+  { id: 'all', label: '🌍 All', codes: [] },
+  { id: 'ng', label: '🇳🇬 Nigeria', codes: ['ig', 'ha', 'yo', 'pcm', 'ff', 'en'] },
+  { id: 'africa', label: '🌍 Africa', codes: ['ig', 'ha', 'yo', 'pcm', 'sw', 'am', 'zu', 'xh', 'af', 'so', 'tw', 'rw', 'sn', 'wo', 'ff', 'ar', 'fr', 'pt', 'en'] },
+  { id: 'europe', label: '🇪🇺 Europe', codes: ['en', 'fr', 'es', 'de', 'pt', 'it', 'nl', 'sv', 'no', 'da', 'fi', 'pl', 'cs', 'sk', 'hu', 'ro', 'bg', 'el', 'uk', 'ru', 'la'] },
+  { id: 'asia', label: '🌏 Asia', codes: ['ar', 'tr', 'he', 'fa', 'ur', 'hi', 'bn', 'pa', 'gu', 'mr', 'ta', 'te', 'ne', 'si', 'zh', 'zh-TW', 'ja', 'ko', 'vi', 'th', 'id', 'ms', 'tl'] },
+  { id: 'americas', label: '🌎 Americas', codes: ['en', 'es', 'pt', 'fr', 'ht'] },
+];
+
 export const slugOf = (language: Language) => language.name.toLowerCase().replace(/[()]/g, '').replace(/\s+/g, '-');
 
 export const languageBySlug = (slug: string) => LANGUAGES.find((language) => slugOf(language) === slug);
