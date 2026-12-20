@@ -10,7 +10,7 @@ import { SITE } from '@/config/site';
 import { cn } from '@/lib/cn';
 import { EASE } from '@/lib/motion';
 
-import { DesktopNav } from './desktop-nav';
+import { DesktopNav, MobileTabBar } from './desktop-nav';
 import { MenuToggle } from './menu-toggle';
 import { MobileMenu } from './mobile-menu';
 
@@ -101,6 +101,7 @@ export function SiteHeader() {
       </motion.header>
 
       <MobileMenu id={MENU_ID} open={open} />
+      <MobileTabBar />
     </>
   );
 }

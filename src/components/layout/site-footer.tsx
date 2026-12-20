@@ -6,6 +6,7 @@ import { BrandMark } from '@/components/ui/brand-mark';
 import { buttonVariants } from '@/components/ui/button';
 import { CONTAINER } from '@/components/ui/container';
 import { KICKER } from '@/components/ui/kicker';
+import { GreetingMorph } from '@/components/ui/greeting-morph';
 import { LiveDot } from '@/components/ui/live-dot';
 import { SITE } from '@/config/site';
 import { FOOTER_NAV, type NavLinkItem } from '@/data/navigation';
@@ -13,7 +14,7 @@ import { cn } from '@/lib/cn';
 import { EASE } from '@/lib/motion';
 
 const LINK =
-  'group/fl inline-flex w-fit items-center gap-1 text-[15px] text-muted no-underline transition-colors duration-200 hover:text-white';
+  'group/fl inline-flex w-fit items-center gap-1 rounded-full border border-transparent px-0 py-0.5 text-[15px] text-muted no-underline transition-colors duration-200 hover:text-white';
 const LINK_LABEL = 'transition-[translate] duration-300 group-hover/fl:translate-x-0.5';
 const LINK_ICON =
   '-translate-x-1.5 translate-y-1 opacity-0 transition-[opacity,translate] duration-300 group-hover/fl:translate-x-0.5 group-hover/fl:translate-y-0 group-hover/fl:opacity-100';
@@ -39,7 +40,7 @@ function FooterLink({ link }: { link: NavLinkItem }) {
 function FooterCallout() {
   return (
     <motion.div
-      className="mb-12 flex flex-wrap items-end justify-between gap-8 border-b border-line pb-12"
+      className="relative mb-12 flex flex-wrap items-end justify-between gap-8 overflow-hidden rounded-[32px] border border-line bg-[radial-gradient(ellipse_70%_90%_at_100%_100%,#14d16333,transparent_60%),var(--color-panel)] p-[clamp(24px,4vw,48px)]"
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
@@ -50,9 +51,12 @@ function FooterCallout() {
           <LiveDot />
           Coming soon to iPhone &amp; Android
         </span>
-        <p className="mt-[18px] mb-0 text-[clamp(32px,4.6vw,58px)] leading-[1.02] font-semibold tracking-[-0.035em]">
+        <p className="mt-5 mb-2 text-[clamp(18px,2vw,22px)]">
+          <GreetingMorph />
+        </p>
+        <p className="mt-0 mb-0 text-[clamp(32px,4.6vw,58px)] leading-[1.02] font-semibold tracking-[-0.035em]">
           Talk to anyone.
-          <span className="block text-[#7a7a7a]">In any language.</span>
+          <span className="block text-signal">In any language.</span>
         </p>
       </div>
       <div className="flex flex-col items-start gap-3.5 sm:items-end">
@@ -81,7 +85,7 @@ function Wordmark() {
       {SITE.shortName.split('').map((ch, i) => (
         <motion.span
           key={`${ch}-${i}`}
-          className="inline-block bg-linear-to-b from-white/18 to-white/2 to-85% bg-clip-text pb-[0.04em] text-transparent"
+          className="inline-block bg-linear-to-b from-signal/30 to-white/2 to-85% bg-clip-text pb-[0.04em] text-transparent"
           initial={{ y: '100%', opacity: 0 }}
           whileInView={{ y: '0%', opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -99,7 +103,7 @@ export function SiteFooter() {
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 
   return (
-    <footer className="relative mt-10 overflow-hidden border-t border-line bg-[radial-gradient(ellipse_60%_45%_at_50%_100%,#ffffff0f,transparent_70%)] pt-[clamp(56px,7vw,88px)]">
+    <footer className="relative mt-10 overflow-hidden border-t border-line bg-[radial-gradient(ellipse_60%_45%_at_50%_100%,#14d16314,transparent_70%)] pt-[clamp(56px,7vw,88px)]">
       <div className={CONTAINER.wide}>
         <FooterCallout />
 
@@ -128,7 +132,7 @@ export function SiteFooter() {
       <div
         className={cn(
           CONTAINER.wide,
-          'flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 pb-7 text-sm text-muted',
+          'flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 pb-28 text-sm text-muted lg:pb-7',
         )}
       >
         <span>

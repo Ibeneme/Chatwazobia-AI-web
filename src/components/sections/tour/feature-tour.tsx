@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { Check, Gamepad2, Languages, MessageSquareText, Phone, Radar, ShieldAlert, Sparkles, Users, Bot } from 'lucide-react';
-import type { ComponentType, ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 
 import { CallPhone } from '@/components/showcases/app/call-phone';
 import { ChatPhone } from '@/components/showcases/app/chat-phone';
@@ -16,8 +16,8 @@ import { ScrollTilt, WipeText } from '@/components/ui/motion-extras';
 import { Reveal } from '@/components/ui/reveal';
 import { Section } from '@/components/ui/section';
 import { cn } from '@/lib/cn';
-import { EASE } from '@/lib/motion';
-import { LAYOUT, TYPE } from '@/lib/styles';
+import { EASE, SPRING } from '@/lib/motion';
+import { TYPE } from '@/lib/styles';
 
 interface Stop {
   id: string;
@@ -115,23 +115,25 @@ export const TOUR: Stop[] = [
 ];
 
 const NAV_CHIP =
-  'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-panel px-3.5 py-2 text-[13px] font-medium text-white no-underline transition-[border-color,background-color,translate] duration-300 ease-spring hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-2';
+  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium no-underline transition-[border-color,background-color,color,translate] duration-300 ease-spring hover:-translate-y-0.5';
+const NAV_IDLE = 'border-line bg-panel text-white hover:border-line-strong hover:bg-panel-2';
+const NAV_ON = 'border-white bg-white text-black';
 
 /** A row of chips that jump to each demo. Scrolls sideways on small screens. */
-export function TourNav() {
+export function TourNav({ active }: { active?: string }) {
   return (
     <nav aria-label="App tour" className="sticky top-[74px] z-30 border-y border-line bg-bg/85 backdrop-blur-md sm:top-[78px]">
       <div className="mx-auto flex w-[min(1160px,calc(100%_-_24px))] gap-2 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TOUR.map((stop) => {
           const Icon = stop.icon;
           return (
-            <a key={stop.id} href={`#${stop.id}`} className={NAV_CHIP}>
+            <a key={stop.id} href={`#${stop.id}`} className={cn(NAV_CHIP, active === stop.id ? NAV_ON : NAV_IDLE)}>
               <Icon size={14} />
               {stop.nav}
             </a>
           );
         })}
-        <a href="#games" className={NAV_CHIP}>
+        <a href="#games" className={cn(NAV_CHIP, NAV_IDLE)}>
           <Gamepad2 size={14} />
           Games
         </a>
@@ -140,54 +142,91 @@ export function TourNav() {
   );
 }
 
-function TourStop({ stop, index }: { stop: Stop; index: number }) {
-  const flip = index % 2 === 1;
+/** One feature on the left of the tour. Reports itself as current while it fills the middle of the screen. */
+function TourStep({ stop, index, onActive, active }: { stop: Stop; index: number; onActive: (index: number) => void; active: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: '-45% 0px -45% 0px' });
+  useEffect(() => {
+    if (inView) onActive(index);
+  }, [inView, index, onActive]);
+
   return (
-    <Section tone={flip ? 'dark' : 'plain'} className="scroll-mt-[140px]">
-      <div id={stop.id} className="scroll-mt-[150px]" />
-      <Container className={LAYOUT.split}>
-        <motion.div
-          className={cn('relative', flip && 'lg:order-2')}
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          <div aria-hidden className="pointer-events-none absolute inset-x-[10%] inset-y-[12%] animate-breathe rounded-full bg-[radial-gradient(circle,#14d16326,transparent_62%)]" />
-          <ScrollTilt flip={flip}>{stop.demo}</ScrollTilt>
-        </motion.div>
-        <Reveal delay={0.1}>
-          <Kicker>
-            {String(index + 1).padStart(2, '0')} / {stop.kicker}
-          </Kicker>
-          <h2 className={TYPE.h2}>
-            <WipeText text={stop.title} />
-          </h2>
-          <p className={TYPE.lead}>{stop.lead}</p>
-          <ul className="mt-6 flex flex-col gap-2.5">
-            {stop.points.map((point) => (
-              <li key={point} className="flex items-start gap-2.5 text-[15px] text-ink">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-signal text-black">
-                  <Check size={12} strokeWidth={3} />
-                </span>
-                {point}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Container>
-    </Section>
+    <div ref={ref} id={stop.id} className="flex scroll-mt-[150px] flex-col justify-center py-[clamp(48px,7vw,90px)] lg:min-h-[82vh] lg:py-0">
+      <div className="mb-8 lg:hidden">
+        <ScrollTilt>{stop.demo}</ScrollTilt>
+      </div>
+      <Reveal>
+        <Kicker className={cn('transition-colors duration-500', active && 'lg:border-signal/60 lg:text-signal')}>
+          {String(index + 1).padStart(2, '0')} / {stop.kicker}
+        </Kicker>
+        <h2 className={cn(TYPE.h2, 'transition-opacity duration-500', !active && 'lg:opacity-40')}>
+          <WipeText text={stop.title} />
+        </h2>
+        <p className={TYPE.lead}>{stop.lead}</p>
+        <ul className="mt-6 flex flex-col gap-2.5">
+          {stop.points.map((point) => (
+            <li key={point} className="flex items-start gap-2.5 text-[15px] text-ink">
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-signal text-black">
+                <Check size={12} strokeWidth={3} />
+              </span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </div>
   );
 }
 
-/** The whole tour: a sticky chip bar, then one self-playing phone per feature. */
+/**
+ * The whole tour. Wide screens: the features scroll by on the left while one phone stays put on
+ * the right and changes to the current feature's demo, with a rail of numbered dots. Phones and
+ * tablets: each feature shows its own phone above its text.
+ */
 export function FeatureTour() {
+  const [active, setActive] = useState(0);
+  const onActive = useCallback((index: number) => setActive(index), []);
+  const current = TOUR[active]!;
+
   return (
     <>
-      <TourNav />
-      {TOUR.map((stop, index) => (
-        <TourStop key={stop.id} stop={stop} index={index} />
-      ))}
+      <TourNav active={TOUR[active]?.id} />
+      <Section spacing="flush">
+        <Container className="grid grid-cols-1 gap-x-[clamp(32px,6vw,80px)] lg:grid-cols-[1fr_1fr]">
+          <div>
+            {TOUR.map((stop, index) => (
+              <TourStep key={stop.id} stop={stop} index={index} onActive={onActive} active={index === active} />
+            ))}
+          </div>
+          <div className="relative hidden lg:block">
+            <div className="sticky top-[140px] flex h-[calc(100vh-170px)] items-center justify-center">
+              <div aria-hidden className="pointer-events-none absolute inset-[8%] animate-breathe rounded-full bg-[radial-gradient(circle,#14d16330,transparent_62%)]" />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  className="relative w-[300px]"
+                  initial={{ opacity: 0, y: 40, rotateY: -18, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -30, rotateY: 14, scale: 0.96 }}
+                  transition={{ duration: 0.55, ease: EASE }}
+                  style={{ transformPerspective: 1400 }}
+                >
+                  {current.demo}
+                </motion.div>
+              </AnimatePresence>
+              <ol aria-hidden className="absolute top-1/2 right-0 flex -translate-y-1/2 flex-col gap-2">
+                {TOUR.map((stop, index) => (
+                  <li key={stop.id}>
+                    <a href={`#${stop.id}`} className="flex items-center justify-end gap-2 no-underline">
+                      <motion.span className="h-[6px] rounded-full" animate={{ width: index === active ? 22 : 6, backgroundColor: index === active ? '#14d163' : '#ffffff40' }} transition={SPRING} />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Container>
+      </Section>
     </>
   );
 }
