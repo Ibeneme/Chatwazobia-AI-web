@@ -109,11 +109,13 @@ Sitemap: ${SITE.url}/sitemap.xml
 const wellKnown = join(dist, '.well-known');
 await rm(wellKnown, { recursive: true, force: true });
 const teamId = process.env.APPLE_TEAM_ID?.trim();
-const fingerprints = (process.env.ANDROID_SHA256_CERT_FINGERPRINTS ?? '')
+// The signing key's public fingerprint of the APKs built from the app repo; a Play Store build adds its own.
+const APK_FINGERPRINT = 'FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C';
+const fingerprints = (process.env.ANDROID_SHA256_CERT_FINGERPRINTS || APK_FINGERPRINT)
   .split(',')
   .map((value) => value.trim())
   .filter(Boolean);
-const appPaths = ['/chat/*', '/user/*', '/games/*', '/open/*'];
+const appPaths = ['/chat/*', '/user/*', '/games/*', '/open/*', '/p/*'];
 if (teamId) {
   await mkdir(wellKnown, { recursive: true });
   await writeFile(
