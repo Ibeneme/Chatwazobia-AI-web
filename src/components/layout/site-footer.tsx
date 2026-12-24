@@ -138,6 +138,17 @@ export function SiteFooter() {
         <span>
           © {new Date().getFullYear()} {SITE.name}
         </span>
+        <span>
+          Built by{' '}
+          <a
+            href="https://www.boringthinkers.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white no-underline hover:underline"
+          >
+            Boring Thinkers
+          </a>
+        </span>
         <button
           type="button"
           onClick={toTop}
